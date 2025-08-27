@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HanStyle - Korean Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #ffede1 0%, #fff6f2 50%, #ffece0 100%);
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+        }
+        
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header Navigation -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="title-font text-2xl font-bold text-rose-500">HanStyle</h1>
+                    <span class="text-sm text-gray-600 ml-1">KOREAN FASHION</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-rose-500 transition-colors">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-rose-500 transition-colors">Products</a>
+                    <a href="#categories" class="text-gray-700 hover:text-rose-500 transition-colors">Categories</a>
+                    <a href="#about" class="text-gray-700 hover:text-rose-500 transition-colors">About</a>
+                </nav>
+
+                <!-- Right Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-rose-500">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-rose-500">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-rose-500">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="title-font text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4">
+                        Korean Style<br>Modern & Elegant
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Temukan koleksi baju Korean style terbaru dengan kualitas terbaik dan harga terjangkau.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="bg-rose-500 text-white px-8 py-3 rounded-full hover:bg-rose-600 transition-colors">
+                            Shop Now
+                        </button>
+                        <button class="border border-gray-300 text-gray-700 px-8 py-3 rounded-full hover:bg-gray-50 transition-colors">
+                            View Collection
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/26ca7d8e-4569-45e3-b0cd-de06585d1b4a.png" alt="Korean fashion model wearing modern street style outfit with layered clothing and neutral tones" class="rounded-lg shadow-xl w-full" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Popular Categories
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Jelajahi berbagai kategori fashion Korea yang sedang trend
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Category 1 -->
+                <div class="group relative overflow-hidden rounded-lg cursor-pointer">
+                    <div class="bg-gray-100 h-48 md:h-64 rounded-lg overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8c5c8558-b08e-4287-b7e9-5b5393f35de0.png" alt="Modern Korean streetwear collection with oversized jackets and baggy pants" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <h3 class="text-white font-semibold text-lg">Streetwear</h3>
+                        <p class="text-white text-sm">12 Products</p>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="group relative overflow-hidden rounded-lg cursor-pointer">
+                    <div class="bg-gray-100 h-48 md:h-64 rounded-lg overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd951826-65fa-455d-b306-d1d3269282ea.png" alt="Elegant Korean office wear with tailored blazers and pencil skirts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <h3 class="text-white font-semibold text-lg">Office Wear</h3>
+                        <p class="text-white text-sm">8 Products</p>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="group relative overflow-hidden rounded-lg cursor-pointer">
+                    <div class="bg-gray-100 h-48 md:h-64 rounded-lg overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/50770f8e-25a8-4a68-9e41-e354ac5ef159.png" alt="Romantic Korean date night dresses with floral patterns and soft fabrics" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <h3 class="text-white font-semibold text-lg">Date Outfits</h3>
+                        <p class="text-white text-sm">15 Products</p>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="group relative overflow-hidden rounded-lg cursor-pointer">
+                    <div class="bg-gray-100 h-48 md:h-64 rounded-lg overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d377a6a9-42c6-4f0d-a887-746d1acaccb7.png" alt="Casual everyday Korean fashion with comfortable sweaters and jeans" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <h3 class="text-white font-semibold text-lg">Casual Wear</h3>
+                        <p class="text-white text-sm">20 Products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Latest Collection
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Koleksi terbaru baju Korean style yang sedang hits
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f820b4e6-fd57-46c0-8d62-38728b60f06a.png" alt="Oversized beige trench coat with wide lapels and belt detail" class="w-full h-64 object-cover" onerror="this.style.display='none'">
+                        <div class="new-badge text-white text-xs px-2 py-1 rounded-full">
+                            NEW
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all cursor-pointer"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Oversized Trench Coat</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-rose-500 font-bold">Rp 499.000</span>
+                            <span class="text-gray-400 text-sm line-through">Rp 599.000</span>
+                        </div>
+                        <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 rounded hover:bg-rose-500 hover:text-white transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dbb3be02-3379-482e-836f-ba7663f1997a.png" alt="Cream colored knit sweater with ribbed texture and relaxed fit" class="w-full h-64 object-cover" onerror="this.style.display='none'">
+                        <div class="sale-badge text-white text-xs px-2 py-1 rounded-full">
+                            -20%
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Knit Sweater</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-rose-500 font-bold">Rp 299.000</span>
+                            <span class="text-gray-400 text-sm line-through">Rp 379.000</span>
+                        </div>
+                        <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 rounded hover:bg-rose-500 hover:text-white transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/01008b09-bbe8-4bd6-b1cb-b2a93637d60c.png" alt="Plaid pleated skirt with front buttons and A-line silhouette" class="w-full h-64 object-cover" onerror="this.style.display='none'">
+                        <div class="new-badge text-white text-xs px-2 py-1 rounded-full">
+                            NEW
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Pleated Skirt</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-rose-500 font-bold">Rp 249.000</span>
+                            <span class="text-gray-400 text-sm line-through">Rp 299.000</span>
+                        </div>
+                        <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 rounded hover:bg-rose-500 hover:text-white transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0372978a-c205-4ba4-89b9-90cd31b4014f.png" alt="Wide leg denim jeans with high waist and distressed details" class="w-full h-64 object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Wide Leg Jeans</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-rose-500 font-bold">Rp 349.000</span>
+                        </div>
+                        <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 rounded hover:bg-rose-500 hover:text-white transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="border-2 border-rose-500 text-rose-500 px-8 py-3 rounded-full hover:bg-rose-500 hover:text-white transition-colors">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-rose-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Free Shipping</h3>
+                    <p class="text-gray-600">Gratis ongkir untuk pembelian di atas Rp 500.000</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-undo text-rose-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">30 Days Return</h3>
+                    <p class="text-gray-600">Garansi return 30 hari untuk semua produk</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-rose-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Customer service siap membantu 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-rose-50 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="title-font text-3xl font-bold text-gray-800 mb-4">
+                Subscribe to Newsletter
+            </h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                Dapatkan update terbaru tentang koleksi dan promo spesial
+            </p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Email address" class="flex-1 px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <button class="bg-rose-500 text-white px-6 py-3 rounded-r-lg hover:bg-rose-600 transition-colors">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="title-font text-xl font-bold mb-4">HanStyle</h3>
+                    <p class="text-gray-400">
+                        Menyediakan fashion Korean style terbaru dengan kualitas terbaik dan harga terjangkau.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Streetwear</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Office Wear</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Date Outfits</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Casual Wear</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-rose-500 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-rose-500 transition-colors">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-rose-500 transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">contact@hanstyle.com</p>
+                    <p class="text-gray-400">+62 812-3456-7890</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 HanStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple shopping cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartButtons = document.querySelectorAll('button:contains("Add to Cart")');
+            
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productName = this.parentElement.querySelector('h3').textContent;
+                    alert(`Added to cart: ${productName}`);
+                    
+                    // Add animation
+                    this.textContent = 'Added!';
+                    this.style.backgroundColor = '#10b981';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.textContent = 'Add to Cart';
+                        this.style.backgroundColor = '#f3f4f6';
+                        this.style.color = '#374151';
+                    }, 2000);
+                });
+            });
+            
+            // Mobile menu toggle (simple implementation)
+            const menuButton = document.querySelector('button:has(.fa-bars)');
+            const nav = document.querySelector('nav');
+            
+            if (menuButton && nav) {
+                menuButton.addEventListener('click', function() {
+                    nav.classList.toggle('hidden');
+                    nav.classList.toggle('flex');
+                    nav.classList.toggle('flex-col');
+                    nav.classList.toggle('absolute');
+                    nav.classList.toggle('top-full');
+                    nav.classList.toggle('left-0');
+                    nav.classList.toggle('w-full');
+                    nav.classList.toggle('bg-white');
+                    nav.classList.toggle('p-4');
+                    nav.classList.toggle('shadow-md');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
